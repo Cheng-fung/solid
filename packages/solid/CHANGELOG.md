@@ -1,5 +1,20 @@
 # solid-js
 
+## 2.0.7
+
+### Patch Changes
+
+- b58aa5c: `createTrackedEffect` and `onSettled` no longer take a hydration id, on the client or the server. They are leaves the server never runs and that serialize nothing, so a primitive can call them after an `isServer` early return without shifting later hydration ids. Signals created inside a tracked-effect body are left out of deferred hydration's signal naming. Hydration keys after these calls shift by one slot on both sides.
+- Updated dependencies [4f080ec]
+- Updated dependencies [27da372]
+- Updated dependencies [278e2f9]
+- Updated dependencies [12369f2]
+- Updated dependencies [e657e47]
+- Updated dependencies [a54dbe1]
+- Updated dependencies [5387ef4]
+- Updated dependencies [b58aa5c]
+  - @solidjs/signals@2.0.7
+
 ## 2.0.6
 
 ### Patch Changes

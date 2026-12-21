@@ -1,5 +1,18 @@
 # @solidjs/signals
 
+## 2.0.7
+
+### Patch Changes
+
+- 4f080ec: fix(signals): a derivation whose lane staging is voided re-derives, held lane or not (#5499)
+- 27da372: A memo created inside a render effect that a guess mounts now reads another hold's flight the way the effect does, so a compiled `a() ? x : y` prop no longer leaves the new element without its attributes (#5509).
+- 278e2f9: A guess on an optimistic store no longer stays hidden when its lane's only wait is an outstanding `refresh()` re-ask: a re-ask holds nothing new, so the lane no longer waits for it.
+- 12369f2: A field guess on a keyed optimistic store row is no longer lost when a later setter returns a list that moves another row. The setter's carried-over row stays the store's own row, with its fields' guesses, instead of being swapped for the server's copy of that key.
+- e657e47: Three `createOptimisticStore` list regressions from 2.0.5 are fixed. An async derive that moves its draft's rows after an `await` (`reverse()`, `unshift()`, `sort()`, a swap) no longer duplicates or loses rows. A row the derive puts back in its slot under a pending guess keeps the field values it just wrote. A row moved in from another optimistic store no longer shows twice when an older action's answer lands.
+- a54dbe1: `createReaction`'s tracking effect no longer takes a hydration id. The server's reaction creates no node, so calling `track()` while hydrating shifted every later sibling's id.
+- 5387ef4: fix(signals): a reader holding a failed re-ask's error follows a later guess, as a reader waiting on a re-ask does (#5505)
+- b58aa5c: `createTrackedEffect` and `onSettled` no longer take a hydration id, on the client or the server. They are leaves the server never runs and that serialize nothing, so a primitive can call them after an `isServer` early return without shifting later hydration ids. Signals created inside a tracked-effect body are left out of deferred hydration's signal naming. Hydration keys after these calls shift by one slot on both sides.
+
 ## 2.0.6
 
 ### Patch Changes
